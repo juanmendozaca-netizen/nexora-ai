@@ -20,7 +20,6 @@ En el comercio electrónico, gran parte de las consultas de atención al cliente
 
 - **Tiendas online y negocios e-commerce (pymes y retail digital):** comercios que necesitan automatizar la atención al cliente 24/7 reduciendo carga operativa, sin sacrificar precisión en precios, políticas ni seguridad en datos de pedidos.
 - **Compradores y usuarios finales de la tienda:** clientes que buscan respuestas inmediatas y verificadas sobre productos, envíos, devoluciones, garantías y seguimiento de sus compras.
-- **Equipos de ingeniería y evaluadores técnicos:** desarrolladores y arquitectos interesados en un caso práctico de producción que integra Clean Architecture en Node.js/Express, React, RAG con Qdrant, MySQL y seguridad aplicada a IA generativa.
 
 ---
 
@@ -89,10 +88,6 @@ nexora-ai/
 │       └── package.json
 ├── infra/
 │   └── docker-compose.yml           # Qdrant local
-├── docs/
-│   ├── architecture.md
-│   ├── demo-script.md               # Guion de demostración para entrevista técnica
-│   └── decisions/                   # ADRs 001–006
 ├── .gitignore
 ├── package.json
 ├── pnpm-workspace.yaml
@@ -204,11 +199,3 @@ pnpm dev:web
 | `pnpm rag:ingest` | Ingesta los documentos Markdown de `knowledge-base/data/` hacia Qdrant |
 | `pnpm lint` | Ejecuta ESLint en el frontend |
 | `pnpm build` | Compila el frontend para producción |
-
----
-
-## Documentación técnica y demo
-
-- [Arquitectura final del sistema](docs/architecture.md)
-- [Registro de decisiones arquitectónicas (ADRs 001–006)](docs/decisions/README.md)
-- [Escenario de demostración para entrevista técnica](docs/demo-script.md)
