@@ -1,4 +1,3 @@
-
 # Dependencies
 node_modules/
 .pnpm-store/
@@ -10,6 +9,7 @@ node_modules/
 
 # Build outputs
 dist/
+dist-ssr/
 build/
 coverage/
 
@@ -19,6 +19,8 @@ logs/
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
 
 # Cache
 .cache/
@@ -29,16 +31,22 @@ yarn-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
 # Operating system
 .DS_Store
 Thumbs.db
 Desktop.ini
 
-# Temporary files
+# Temporary and local files
+*.local
 *.tmp
 *.temp
 *.swp
+*.sw?
 
 # Local database and data
 *.sqlite

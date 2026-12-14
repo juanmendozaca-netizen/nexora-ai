@@ -1,0 +1,219 @@
+.nx-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.nx-storefront {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-storefront__main {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 24px 20px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Hero */
+.nx-hero {
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nx-hero__title {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  max-width: 680px;
+}
+
+.nx-hero__subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+}
+
+/* Highlights */
+.nx-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.nx-highlight-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.nx-highlight-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.nx-highlight-card__desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* Catalog */
+.nx-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nx-catalog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nx-catalog__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nx-catalog__count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.nx-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nx-category-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.nx-category-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.nx-category-pill--active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.nx-category-pill--active:hover {
+  color: #ffffff;
+}
+
+.nx-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* Chat sidebar (mobile drawer by default) */
+.nx-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: 40;
+}
+
+.nx-chat-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100vw, 430px);
+  z-index: 50;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  box-shadow: var(--shadow-lg);
+}
+
+.nx-chat-sidebar--open {
+  transform: translateX(0);
+}
+
+/* Mobile floating action button */
+.nx-mobile-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nx-mobile-fab:hover {
+  transform: translateY(-2px);
+}
+
+/* Desktop split view */
+@media (min-width: 1024px) {
+  .nx-layout {
+    grid-template-columns: minmax(0, 1fr) 410px;
+  }
+
+  .nx-storefront__main {
+    padding: 28px 32px 48px;
+  }
+
+  .nx-chat-backdrop,
+  .nx-mobile-fab {
+    display: none;
+  }
+
+  .nx-chat-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: auto;
+    transform: none;
+    box-shadow: none;
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nx-layout {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+}
